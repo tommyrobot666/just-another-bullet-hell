@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bblnxejsh5044"]
 
-[node name="Example-readme" type="Node2D"]
+[node name="Example-readme" type="Node2D" unique_id=1649180808]
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1223182172]
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Thanks for downloading BulletUpHell

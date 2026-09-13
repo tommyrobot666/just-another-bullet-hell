@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="JustAnotherBulletHell"
-run/main_scene="uid://bigjb4t34s8dw"
+run/main_scene="uid://cp6k4togjsjbu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

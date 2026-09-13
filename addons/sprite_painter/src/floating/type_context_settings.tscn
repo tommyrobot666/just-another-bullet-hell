@@ -1,9 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://dcc6kewvuomhc"]
+[gd_scene format=3 uid="uid://dcc6kewvuomhc"]
 
-[ext_resource type="Script" path="res://addons/sprite_painter/src/floating/type_context_settings.gd" id="1_7q6dr"]
-[ext_resource type="Script" path="res://addons/sprite_painter/editor_icon_button.gd" id="2_l84pr"]
-[ext_resource type="Script" path="res://addons/sprite_painter/src/floating/type_context/context_spriteframes.gd" id="3_jtsht"]
-[ext_resource type="Script" path="res://addons/sprite_painter/src/floating/type_context/context_tileset.gd" id="4_mhrcf"]
+[ext_resource type="Script" uid="uid://d2vrgi5imbpi" path="res://addons/sprite_painter/src/floating/type_context_settings.gd" id="1_7q6dr"]
+[ext_resource type="Script" uid="uid://drb4yyjpak64v" path="res://addons/sprite_painter/editor_icon_button.gd" id="2_l84pr"]
+[ext_resource type="Script" uid="uid://w3fr26mc87er" path="res://addons/sprite_painter/src/floating/type_context/context_spriteframes.gd" id="3_jtsht"]
+[ext_resource type="Script" uid="uid://d14fa7ebpynkh" path="res://addons/sprite_painter/src/floating/type_context/context_tileset.gd" id="4_mhrcf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2ioo"]
 draw_center = false
@@ -19,33 +19,33 @@ shadow_color = Color(0.8, 0.8, 0.8, 1)
 shadow_size = 4
 anti_aliasing = false
 
-[node name="ContextSettings" type="MarginContainer"]
+[node name="ContextSettings" type="MarginContainer" unique_id=592303236]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -647.0
-offset_top = -363.0
-offset_right = -331.0
-offset_bottom = -312.0
+offset_left = -1466.0
+offset_top = -697.0
+offset_right = -1150.0
+offset_bottom = -646.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 0
 script = ExtResource("1_7q6dr")
 
-[node name="Panel2" type="Panel" parent="."]
+[node name="Panel2" type="Panel" parent="." unique_id=1542023215]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_o2ioo")
 metadata/_edit_lock_ = true
 
-[node name="Panel3" type="Panel" parent="."]
+[node name="Panel3" type="Panel" parent="." unique_id=2113987141]
 layout_mode = 2
 size_flags_vertical = 3
 metadata/_edit_lock_ = true
 
-[node name="Container" type="MarginContainer" parent="."]
+[node name="Container" type="MarginContainer" parent="." unique_id=890976296]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
@@ -53,19 +53,19 @@ theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 metadata/_edit_lock_ = true
 
-[node name="Box" type="VBoxContainer" parent="Container"]
+[node name="Box" type="VBoxContainer" parent="Container" unique_id=310600899]
 layout_mode = 2
 
-[node name="Grid" type="GridContainer" parent="Container/Box"]
+[node name="Grid" type="GridContainer" parent="Container/Box" unique_id=34602234]
 layout_mode = 2
 columns = 2
 
-[node name="Anim" type="Label" parent="Container/Box/Grid"]
+[node name="Anim" type="Label" parent="Container/Box/Grid" unique_id=595650315]
 visible = false
 layout_mode = 2
 text = "Animation"
 
-[node name="FrameData" type="LineEdit" parent="Container/Box/Grid"]
+[node name="FrameData" type="LineEdit" parent="Container/Box/Grid" unique_id=225990290]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
@@ -73,39 +73,39 @@ text = "Idle, Frame 8"
 editable = false
 expand_to_text_length = true
 
-[node name="Label2" type="Label" parent="Container/Box/Grid"]
+[node name="Label2" type="Label" parent="Container/Box/Grid" unique_id=302998162]
 visible = false
 layout_mode = 2
 text = "Helpers"
 
-[node name="Box" type="HBoxContainer" parent="Container/Box/Grid"]
+[node name="Box" type="HBoxContainer" parent="Container/Box/Grid" unique_id=1050215125]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ThemeIconButton" type="Button" parent="Container/Box/Grid/Box"]
+[node name="ThemeIconButton" type="Button" parent="Container/Box/Grid/Box" unique_id=306545737]
 layout_mode = 2
 script = ExtResource("2_l84pr")
 icon_name = "GuiVisibilityVisible"
 
-[node name="Button" type="Button" parent="Container/Box/Grid/Box"]
+[node name="Button" type="Button" parent="Container/Box/Grid/Box" unique_id=413674855]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Edit"
 
-[node name="CursorPos" type="LineEdit" parent="Container/Box"]
+[node name="CursorPos" type="LineEdit" parent="Container/Box" unique_id=207149030]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 text = "Cursor: (0, 0) -> (0, 0) (size (0, 0))"
 editable = false
 expand_to_text_length = true
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=749175945]
 layout_mode = 2
 mouse_filter = 2
 metadata/_edit_lock_ = true
 
-[node name="Extra" type="MarginContainer" parent="Control"]
+[node name="Extra" type="MarginContainer" parent="Control" unique_id=1310471161]
 visible = false
 layout_mode = 1
 anchors_preset = 3
@@ -121,31 +121,31 @@ grow_horizontal = 0
 grow_vertical = 0
 metadata/_edit_group_ = true
 
-[node name="Panel4" type="Panel" parent="Control/Extra"]
+[node name="Panel4" type="Panel" parent="Control/Extra" unique_id=562550037]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_o2ioo")
 metadata/_edit_lock_ = true
 
-[node name="Panel5" type="Panel" parent="Control/Extra"]
+[node name="Panel5" type="Panel" parent="Control/Extra" unique_id=533052941]
 layout_mode = 2
 size_flags_vertical = 3
 metadata/_edit_lock_ = true
 
-[node name="Margins" type="MarginContainer" parent="Control/Extra"]
+[node name="Margins" type="MarginContainer" parent="Control/Extra" unique_id=645903434]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="Box" type="VBoxContainer" parent="Control/Extra/Margins"]
+[node name="Box" type="VBoxContainer" parent="Control/Extra/Margins" unique_id=2077064264]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Control/Extra/Margins/Box"]
+[node name="Header" type="HBoxContainer" parent="Control/Extra/Margins/Box" unique_id=436165093]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Control/Extra/Margins/Box/Header"]
+[node name="Button" type="Button" parent="Control/Extra/Margins/Box/Header" unique_id=84861985]
 layout_mode = 2
 size_flags_horizontal = 3
 disabled = true
@@ -153,19 +153,19 @@ icon_alignment = 1
 script = ExtResource("2_l84pr")
 icon_name = "ToolMove"
 
-[node name="Button2" type="Button" parent="Control/Extra/Margins/Box/Header"]
+[node name="Button2" type="Button" parent="Control/Extra/Margins/Box/Header" unique_id=691125737]
 layout_mode = 2
 script = ExtResource("2_l84pr")
 icon_name = "Close"
 
-[node name="TypeHandlers" type="Node" parent="."]
+[node name="TypeHandlers" type="Node" parent="." unique_id=223245470]
 
-[node name="Spriteframes" type="Node" parent="TypeHandlers"]
+[node name="Spriteframes" type="Node" parent="TypeHandlers" unique_id=370089931]
 script = ExtResource("3_jtsht")
 label = NodePath("../../Container/Box/Grid/Anim")
 frame_data_textbox = NodePath("../../Container/Box/Grid/FrameData")
 
-[node name="Tileset" type="Node" parent="TypeHandlers"]
+[node name="Tileset" type="Node" parent="TypeHandlers" unique_id=1151369445]
 script = ExtResource("4_mhrcf")
 
 [connection signal="gui_input" from="Control/Extra/Margins/Box/Header/Button" to="." method="_on_picker_header_gui_input"]
