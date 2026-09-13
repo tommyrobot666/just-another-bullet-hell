@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cp6k4togjsjbu"]
+
+[ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://y257rhpbe422" path="res://scripts/dialogue_box.gd" id="1_yqjtg"]
+
+[node name="Game" type="Node" unique_id=1907218257]
+
+[node name="DialogueBox" type="Control" parent="." unique_id=548201697]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yqjtg")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueBox" unique_id=117274792]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="DialogueBox/MarginContainer" unique_id=1884094667]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueBox/MarginContainer/NinePatchRect" unique_id=1317808046]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogueBox/MarginContainer/NinePatchRect/MarginContainer" unique_id=1843926125]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueBox/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer" unique_id=783237289]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="DialogueBox/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1792984764]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="DialogueBox/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer" unique_id=549489221]
+layout_mode = 2
+
+[node name="DialogueLabel" type="RichTextLabel" parent="DialogueBox/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer" unique_id=908530223]
+layout_mode = 2
+script = ExtResource("1_uwrxv")
+skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
+metadata/_custom_type_script = "uid://g32um0mltv5d"
