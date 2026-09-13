@@ -1,0 +1,10 @@
+~ start
+Miniboss1: [#face="res://icon.svg"] I wanna destroy stuff
+You: Why?
+Miniboss1: Because it's funny
+- Stop doing that!
+	$> print("start fight")
+- k
+	Miniboss1: Your not going to stop me?
+	You: *You're
+=> END

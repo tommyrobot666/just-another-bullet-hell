@@ -1,3 +1,9 @@
 [gd_scene format=3 uid="uid://cp6k4togjsjbu"]
 
+[ext_resource type="Script" uid="uid://dmc6eu3rn7t3c" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://bigjb4t34s8dw" path="res://scenes/dialogue/balloon.tscn" id="2_yqjtg"]
+
 [node name="Game" type="Node" unique_id=1907218257]
+script = ExtResource("1_uwrxv")
+
+[node name="DialogueBalloon" parent="." unique_id=38036521 instance=ExtResource("2_yqjtg")]

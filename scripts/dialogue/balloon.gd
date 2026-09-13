@@ -61,6 +61,8 @@ var mutation_cooldown: Timer = Timer.new()
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = %CharacterLabel
 
+@onready var character_face: TextureRect = %CharacterFace
+
 ## The label showing the currently spoken dialogue
 @onready var dialogue_label: DialogueLabel = %DialogueLabel
 
@@ -133,6 +135,9 @@ func apply_dialogue_line() -> void:
 
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue")
+
+	if dialogue_line.has_tag("face"):
+		character_face.texture = load(dialogue_line.get_tag_value("face"))
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
