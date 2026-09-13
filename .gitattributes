@@ -30,5 +30,6 @@
 /addons/script-ide/LICENSE filter=lfs diff=lfs merge=lfs -text
 *.exe filter=lfs diff=lfs merge=lfs -text
 *.godot filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
 . !text !filter !merge !diff
 * !text !filter !merge !diff
