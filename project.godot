@@ -23,6 +23,10 @@ BeehaveGlobalMetrics="*uid://c3ktl6ontsdt7"
 BeehaveGlobalDebugger="*uid://bl3ma400hpvsh"
 Spawning="*uid://gixop20d1d75"
 
+[dialogue_manager]
+
+runtime/balloon_path="res://scenes/dialogue/balloon.tscn"
+
 [display]
 
 window/stretch/mode="canvas_items"
