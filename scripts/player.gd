@@ -4,11 +4,15 @@ extends CharacterBody2D
 @export var max_speed : float
 @export var friction : float
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var input := Input.get_vector("left","right","up","down")
 	
-	velocity = lerp(velocity,input*max_speed,minf(acceleration*delta,1))
-	#velocity = lerp(velocity,Vector2.ZERO,minf(friction*delta,1))
-	velocity *= minf(friction*delta,friction)
+	if input.length_squared() > 0:
+		velocity = velocity.lerp(input*max_speed,acceleration)
+	else:
+		velocity = velocity.lerp(Vector2.ZERO,friction)
 	
 	move_and_slide()
+
+func _process(delta: float) -> void:
+	Spawning.spawn(self,"PlayerStarter")
