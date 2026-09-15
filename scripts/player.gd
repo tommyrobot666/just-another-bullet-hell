@@ -13,6 +13,3 @@ func _physics_process(_delta: float) -> void:
 		velocity = velocity.lerp(Vector2.ZERO,friction)
 	
 	move_and_slide()
-
-func _process(delta: float) -> void:
-	Spawning.spawn(self,"PlayerStarter")
