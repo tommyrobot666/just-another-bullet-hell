@@ -7,7 +7,6 @@ func _ready() -> void:
 	
 
 func spawn():
-	print(global_position)
 	var spawned := pooled_spawner.spawn()
 	# I just realised this made position 0 because 
 	# realitive position is 0 away from global_position 

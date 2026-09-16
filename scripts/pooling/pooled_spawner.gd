@@ -26,15 +26,12 @@ var free_instances : Array[int]
 func _ready() -> void:
 	var test_instance = instance_scene.instantiate()
 	assert(test_instance.has_signal("pool_free"),"Not a poolable instance")
-	## idk if these methods are needed
-	#assert(test_instance.has_method(&"set_pool_id"),"Not a poolable instance")
-	#assert(test_instance.get_method_argument_count(&"set_pool_id")==1,"Not a poolable instance")
-	#assert(test_instance.has_method(&"set_pool_freed"),"Not a poolable instance")
-	#assert(test_instance.get_method_argument_count(&"set_pool_freed")==1,"Not a poolable instance")
-	#
 	test_instance.free()
 	
 	pool_free.connect(on_pool_free)
+	
+	if instance_location is PooledInstanceLocation:
+		change_pool_to(instance_location.pool_state)
 
 func spawn() -> Node2D:
 	if active_instances.size() == max_instances:
@@ -80,17 +77,17 @@ func on_pool_respawn(id:int) -> Node2D:
 	return instance
 
 func move_from_active_instances(aid:int) -> void:
-	## idk if these methods are needed
-	#var instance:Node2D = get_active_instance(id)
-	#instance.set_pool_id(free_instances.size()) #fid
-	#instance.set_pool_freed(true)
 	free_instances.append(active_instances.get(aid))
 	active_instances.remove_at(aid)
 
 func move_from_free_instances(fid:int) -> void:
-	## idk if these methods are needed
-	#var instance:Node2D = get_free_instance(fid)
-	#instance.set_pool_id(active_instances.size())
-	#instance.set_pool_freed(false)
 	active_instances.append(free_instances.get(fid))
 	free_instances.remove_at(fid)
+
+func change_pool_to(pool_state:PoolState):
+	instance_scene = pool_state.instance_scene #copy a ref (no sync)
+	max_instances = pool_state.max_instances #copy (no sync)
+	active_instances = pool_state.active_instances #ref
+	free_instances = pool_state.free_instances #ref
+	if (pool_state.instance_location != null):
+		instance_location = pool_state.instance_location #ref
