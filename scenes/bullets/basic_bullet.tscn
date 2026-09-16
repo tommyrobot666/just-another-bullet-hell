@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dpjqd8led5k1f"]
+
+[ext_resource type="Texture2D" uid="uid://vfv6b3xntg0o" path="res://icon.svg" id="1_hc5j7"]
+[ext_resource type="Script" uid="uid://ca0n1m6okfjav" path="res://scripts/bullets/basic_bullet.gd" id="1_hik7s"]
+
+[node name="BasicBullet" type="Area2D" unique_id=162629339]
+script = ExtResource("1_hik7s")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1066002211]
+texture = ExtResource("1_hc5j7")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2130058311]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

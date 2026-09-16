@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_p57ef"]
 [ext_resource type="Script" uid="uid://bf0gm7nggykjf" path="res://scripts/upgrades/starting_bullet.gd" id="7_u5sy4"]
 [ext_resource type="Script" uid="uid://cnfgpjet1as6k" path="res://scripts/pooled_spawner.gd" id="8_gee14"]
-[ext_resource type="PackedScene" uid="uid://dpjqd8led5k1f" path="res://scenes/basic_bullet.tscn" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://dpjqd8led5k1f" path="res://scenes/bullets/basic_bullet.tscn" id="9_0tnpc"]
 
 [sub_resource type="Resource" id="Resource_u5sy4"]
 script = ExtResource("5_p57ef")
@@ -53,9 +53,10 @@ texture = ExtResource("3_lnu2h")
 script = ExtResource("7_u5sy4")
 metadata/_custom_type_script = "uid://by0f7mfp5c7eg"
 
-[node name="PooledSpawner" type="Node2D" parent="Player/OwnedUpgrades/StartingBullet" unique_id=1665591909]
+[node name="PooledSpawner" type="Node2D" parent="Player/OwnedUpgrades/StartingBullet" unique_id=1665591909 node_paths=PackedStringArray("instance_location")]
 script = ExtResource("8_gee14")
 instance_scene = ExtResource("9_0tnpc")
+instance_location = NodePath("../../../../Icon")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=2077629122]
 texture = ExtResource("3_lnu2h")
