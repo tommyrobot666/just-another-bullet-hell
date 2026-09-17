@@ -28,6 +28,21 @@ func _ready() -> void:
 	assert(test_instance.has_signal("pool_free"),"Not a poolable instance")
 	test_instance.free()
 	
+	var instance_state = instance_scene.get_state()
+	print(instance_state.get_meta_list())
+	if instance_state.has_meta("instance_location"):
+		assert(instance_state.get_meta("instance_location") is String)
+		var new_instance_location = get_node_or_null(instance_state.get_meta("instance_location"))
+		if new_instance_location:
+			instance_location = new_instance_location
+	elif instance_state.has_meta("instance_locations"):
+		assert(instance_state.get_meta("instance_locations") is Array[String])
+		for new_instance_location_path in instance_state.get_meta("instance_locations"):
+			var new_instance_location = get_node_or_null(new_instance_location_path)
+			if new_instance_location:
+				instance_location = new_instance_location
+				break
+	
 	pool_free.connect(on_pool_free)
 	
 	if instance_location is PooledInstanceLocation:

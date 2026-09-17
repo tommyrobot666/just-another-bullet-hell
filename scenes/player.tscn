@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://chbiwr1pjqbkv"]
+
+[ext_resource type="Script" uid="uid://wn23e8aprimq" path="res://scripts/player.gd" id="1_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://vfv6b3xntg0o" path="res://icon.svg" id="2_tuyoq"]
+[ext_resource type="Script" uid="uid://bf0gm7nggykjf" path="res://scripts/upgrades/starting_bullet.gd" id="3_fjrip"]
+[ext_resource type="Script" uid="uid://cnfgpjet1as6k" path="res://scripts/pooling/pooled_spawner.gd" id="4_smehm"]
+[ext_resource type="PackedScene" uid="uid://dpjqd8led5k1f" path="res://scenes/bullets/basic_bullet.tscn" id="5_ur7pv"]
+
+[node name="Player" type="CharacterBody2D" unique_id=956150090]
+script = ExtResource("1_qlg0r")
+acceleration = 0.3
+max_speed = 500.0
+friction = 0.3
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1684436910]
+texture = ExtResource("2_tuyoq")
+
+[node name="OwnedUpgrades" type="Node2D" parent="." unique_id=1260565336]
+
+[node name="StartingBullet" type="Node2D" parent="OwnedUpgrades" unique_id=368204749]
+script = ExtResource("3_fjrip")
+metadata/_custom_type_script = "uid://by0f7mfp5c7eg"
+
+[node name="PooledSpawner" type="Node2D" parent="OwnedUpgrades/StartingBullet" unique_id=397794906]
+script = ExtResource("4_smehm")
+instance_scene = ExtResource("5_ur7pv")
+when_spawn_fails = 1
