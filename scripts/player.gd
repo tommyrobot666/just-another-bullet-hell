@@ -4,6 +4,9 @@ extends CharacterBody2D
 @export var max_speed : float
 @export var friction : float
 
+func _ready() -> void:
+	Globals.current_player = self
+
 func _physics_process(_delta: float) -> void:
 	var input := Input.get_vector("left","right","up","down")
 	

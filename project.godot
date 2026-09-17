@@ -30,6 +30,7 @@ ProjectUISoundController="*uid://cc37235kj4384"
 SceneLoader="*uid://cpehcs7n5c62p"
 ProjectMusicController="*uid://r5t485lr3p7t"
 PooledSpawningPoolsGlobal="*uid://dxxpueh1p0nuc"
+Globals="*uid://b3k762thcnjyd"
 
 [clean_copy_examples]
 
