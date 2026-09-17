@@ -9,10 +9,19 @@ enum SpawnFailure {
 
 signal pool_free(id:int)
 
-@export var instance_scene : PackedScene
-@export var instance_location : Node2D = self
-@export var max_instances : int = 1000
+@export var global_pool : StringName
 @export var when_spawn_fails : SpawnFailure
+@export_category("manual pool settings")
+@export var instance_scene : PackedScene:
+	set(x):
+		instance_scene = x
+		test_instance_scene()
+@export var instance_location : Node2D = self:
+	set(x):
+		instance_location = x
+		if instance_location is PooledInstanceLocation:
+			change_pool_to(instance_location.pool_state)
+@export var max_instances : int = 1000
 ## list of child_index, instance id is child_index
 ## aid = index of active_instances
 ## removal must be moving to free_instances
@@ -24,29 +33,15 @@ var free_instances : Array[int]
 # all_instances = instance_location.get_children()
 
 func _ready() -> void:
+	pool_free.connect(on_pool_free)
+	
+	if !global_pool.is_empty():
+		instance_location = PooledSpawningPoolsGlobal.pools.get(global_pool)
+
+func test_instance_scene() -> void:
 	var test_instance = instance_scene.instantiate()
 	assert(test_instance.has_signal("pool_free"),"Not a poolable instance")
 	test_instance.free()
-	
-	var instance_state = instance_scene.get_state()
-	print(instance_state.get_meta_list())
-	if instance_state.has_meta("instance_location"):
-		assert(instance_state.get_meta("instance_location") is String)
-		var new_instance_location = get_node_or_null(instance_state.get_meta("instance_location"))
-		if new_instance_location:
-			instance_location = new_instance_location
-	elif instance_state.has_meta("instance_locations"):
-		assert(instance_state.get_meta("instance_locations") is Array[String])
-		for new_instance_location_path in instance_state.get_meta("instance_locations"):
-			var new_instance_location = get_node_or_null(new_instance_location_path)
-			if new_instance_location:
-				instance_location = new_instance_location
-				break
-	
-	pool_free.connect(on_pool_free)
-	
-	if instance_location is PooledInstanceLocation:
-		change_pool_to(instance_location.pool_state)
 
 func spawn() -> Node2D:
 	if active_instances.size() == max_instances:

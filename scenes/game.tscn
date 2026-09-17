@@ -10,16 +10,23 @@
 [ext_resource type="Script" uid="uid://cyhm0xxpxkoxy" path="res://scripts/pooling/pooled_instance_location.gd" id="10_vtaks"]
 [ext_resource type="Script" uid="uid://bj1snegjsnjoh" path="res://scripts/pooling/pool_state.gd" id="11_kvpfn"]
 
-[sub_resource type="Resource" id="Resource_u5sy4"]
-script = ExtResource("5_p57ef")
-
 [sub_resource type="Resource" id="Resource_vtaks"]
 script = ExtResource("11_kvpfn")
 instance_scene = ExtResource("9_0tnpc")
 metadata/_custom_type_script = "uid://bj1snegjsnjoh"
 
+[sub_resource type="Resource" id="Resource_u5sy4"]
+script = ExtResource("5_p57ef")
+
 [node name="Game" type="Node" unique_id=1907218257]
 script = ExtResource("1_uwrxv")
+
+[node name="Pools" type="Node2D" parent="." unique_id=229113344]
+
+[node name="BasicBulletPool" type="Node2D" parent="Pools" unique_id=624057618]
+script = ExtResource("10_vtaks")
+pool_state = SubResource("Resource_vtaks")
+add_to_pools_global = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1098614231]
 physics_interpolation_mode = 1
@@ -47,7 +54,3 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=2077629122]
 texture = ExtResource("3_lnu2h")
-
-[node name="BasicBulletPool" type="Node2D" parent="." unique_id=624057618]
-script = ExtResource("10_vtaks")
-pool_state = SubResource("Resource_vtaks")

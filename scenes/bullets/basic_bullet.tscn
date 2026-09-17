@@ -5,7 +5,6 @@
 
 [node name="BasicBullet" type="Area2D" unique_id=162629339]
 script = ExtResource("1_hik7s")
-metadata/instance_location = "Game/BasicBulletPool"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1066002211]
 texture = ExtResource("1_hc5j7")
