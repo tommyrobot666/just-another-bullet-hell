@@ -24,13 +24,13 @@ buses/default_bus_layout="uid://ciele5q2356g1"
 LimboConsole="*uid://dyxornv8vwibg"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 DialogueManager="*uid://c3rodes2l3gxb"
-BeehaveGlobalMetrics="*uid://c3ktl6ontsdt7"
-BeehaveGlobalDebugger="*uid://bl3ma400hpvsh"
 ProjectUISoundController="*uid://cc37235kj4384"
 SceneLoader="*uid://cpehcs7n5c62p"
 ProjectMusicController="*uid://r5t485lr3p7t"
 PooledSpawningPoolsGlobal="*uid://dxxpueh1p0nuc"
 Globals="*uid://b3k762thcnjyd"
+BeehaveGlobalMetrics="*uid://c3ktl6ontsdt7"
+BeehaveGlobalDebugger="*uid://bl3ma400hpvsh"
 
 [clean_copy_examples]
 

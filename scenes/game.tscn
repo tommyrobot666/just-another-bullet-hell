@@ -15,7 +15,9 @@
 [ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="12_ir15t"]
 [ext_resource type="Script" uid="uid://dbgq51eufmrc6" path="res://scripts/beehave/condition/player_distance.gd" id="13_ir15t"]
 [ext_resource type="Script" uid="uid://rrbvwh8ob08t" path="res://scripts/beehave/actions/input_dir_to_player.gd" id="15_ca42v"]
+[ext_resource type="Script" uid="uid://2qri6rrfv8ui" path="res://addons/beehave/nodes/decorators/cooldown.gd" id="15_rysoc"]
 [ext_resource type="Script" uid="uid://b672yfpj2n73a" path="res://scripts/beehave/actions/shoot.gd" id="16_rysoc"]
+[ext_resource type="Script" uid="uid://dd5oj2ilwnmuy" path="res://scripts/beehave/actions/stop_moving.gd" id="17_ssvqc"]
 
 [sub_resource type="Resource" id="Resource_vtaks"]
 script = ExtResource("11_kvpfn")
@@ -39,6 +41,7 @@ add_to_pools_global = true
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1098614231]
 physics_interpolation_mode = 1
 top_level = true
+zoom = Vector2(0.065, 0.065)
 
 [node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=890512494]
 process_priority = 300
@@ -51,6 +54,7 @@ top_level = true
 script = ExtResource("4_iywne")
 follow_mode = 5
 follow_target = NodePath("../Player")
+zoom = Vector2(0.065, 0.065)
 tween_resource = SubResource("Resource_u5sy4")
 follow_damping = true
 lookahead = true
@@ -68,45 +72,82 @@ friction = 0.3
 
 [node name="BeehaveTree" type="Node" parent="LilGoober" unique_id=537472214 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("10_dinhu")
-blackboard = NodePath("@Node@41278")
+blackboard = NodePath("@Node@21188")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
-[node name="SelectorComposite" type="Node" parent="LilGoober/BeehaveTree" unique_id=1243857183]
-script = ExtResource("11_kvuet")
-metadata/_custom_type_script = "uid://8hn4kne15ac5"
-
-[node name="SequenceComposite" type="Node" parent="LilGoober/BeehaveTree/SelectorComposite" unique_id=1881125036]
+[node name="SequenceComposite" type="Node" parent="LilGoober/BeehaveTree" unique_id=1978422809]
 script = ExtResource("12_ir15t")
 metadata/_custom_type_script = "uid://cg016dbe7gs1x"
 
-[node name="PlayerNearby" type="Node" parent="LilGoober/BeehaveTree/SelectorComposite/SequenceComposite" unique_id=609249350]
+[node name="StopMoving" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite" unique_id=221283694]
+script = ExtResource("17_ssvqc")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="SelectorComposite" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite" unique_id=222777070]
+script = ExtResource("11_kvuet")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="SequenceComposite2" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite" unique_id=1881125036]
+script = ExtResource("12_ir15t")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="PlayerNearby" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2" unique_id=609249350]
 script = ExtResource("13_ir15t")
 distance = 1000.0
 comparison = 1
 metadata/_custom_type_script = "uid://cbnbvj8prv63i"
 
-[node name="SequenceComposite" type="Node" parent="LilGoober/BeehaveTree/SelectorComposite/SequenceComposite" unique_id=1290550313]
+[node name="SelectorComposite" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2" unique_id=313314071]
+script = ExtResource("11_kvuet")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="SequenceComposite" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2/SelectorComposite" unique_id=1290550313]
 script = ExtResource("12_ir15t")
 metadata/_custom_type_script = "uid://cg016dbe7gs1x"
 
-[node name="CloseToPlayer" type="Node" parent="LilGoober/BeehaveTree/SelectorComposite/SequenceComposite/SequenceComposite" unique_id=1871606727]
+[node name="CloseToPlayer" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2/SelectorComposite/SequenceComposite" unique_id=1871606727]
 script = ExtResource("13_ir15t")
 distance = 250.0
 comparison = 1
 metadata/_custom_type_script = "uid://cbnbvj8prv63i"
 
-[node name="MoveAwayFromPlayer" type="Node" parent="LilGoober/BeehaveTree/SelectorComposite/SequenceComposite/SequenceComposite" unique_id=1377737880]
+[node name="MoveAwayFromPlayer" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2/SelectorComposite/SequenceComposite" unique_id=1377737880]
 script = ExtResource("15_ca42v")
 invert = true
+orbit = null
 metadata/_custom_type_script = "uid://cv74jjdrwevpr"
 
-[node name="Shoot" type="Node" parent="LilGoober/BeehaveTree/SelectorComposite/SequenceComposite" unique_id=1829893394]
+[node name="SelectorComposite" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2/SelectorComposite" unique_id=30131939]
+script = ExtResource("11_kvuet")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="CooldownDecorator" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2/SelectorComposite/SelectorComposite" unique_id=518791850]
+script = ExtResource("15_rysoc")
+wait_time = 0.1
+metadata/_custom_type_script = "uid://2qri6rrfv8ui"
+
+[node name="Shoot" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2/SelectorComposite/SelectorComposite/CooldownDecorator" unique_id=1829893394]
 script = ExtResource("16_rysoc")
 metadata/_custom_type_script = "uid://cv74jjdrwevpr"
 
-[node name="GoToPlayer" type="Node" parent="LilGoober/BeehaveTree/SelectorComposite" unique_id=633703583]
+[node name="ActionLeaf" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite2/SelectorComposite/SelectorComposite" unique_id=1657348779]
 script = ExtResource("15_ca42v")
+orbit = true
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="SequenceComposite3" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite" unique_id=1144061218]
+script = ExtResource("12_ir15t")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="PlayerFar" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite3" unique_id=2057216356]
+script = ExtResource("13_ir15t")
+distance = 1000.0
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="GoToPlayer" type="Node" parent="LilGoober/BeehaveTree/SequenceComposite/SelectorComposite/SequenceComposite3" unique_id=633703583]
+script = ExtResource("15_ca42v")
+orbit = null
 metadata/_custom_type_script = "uid://cv74jjdrwevpr"
 
 [node name="Icon" type="Sprite2D" parent="LilGoober" unique_id=2077629122]
