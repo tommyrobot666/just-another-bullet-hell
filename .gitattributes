@@ -1,0 +1,2 @@
+godotsteam.472.editor.win64.console.exe filter=lfs diff=lfs merge=lfs
+godotsteam.472.editor.win64.exe filter=lfs diff=lfs merge=lfs
