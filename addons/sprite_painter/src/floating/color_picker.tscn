@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://be21fmb246ubn"]
+[gd_scene load_steps=19 format=3 uid="uid://be21fmb246ubn"]
 
-[ext_resource type="Script" uid="uid://c4l401rd5db8o" path="res://addons/sprite_painter/src/floating/color_picker.gd" id="1_ae0lg"]
-[ext_resource type="Script" uid="uid://drb4yyjpak64v" path="res://addons/sprite_painter/editor_icon_button.gd" id="1_srmpw"]
+[ext_resource type="Script" path="res://addons/sprite_painter/src/floating/color_picker.gd" id="1_ae0lg"]
+[ext_resource type="Script" path="res://addons/sprite_painter/editor_icon_button.gd" id="1_srmpw"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_l6hbd"]
 resource_name = "Alt"
@@ -39,17 +39,6 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjl5v"]
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.6, 0.6, 0.6, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70jsv"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 2
@@ -57,6 +46,17 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1.5, 1.5, 1.5, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjl5v"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.6, 0.6, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -94,7 +94,7 @@ keycode = 88
 resource_name = "X"
 events = [SubResource("InputEventKey_0j7g6")]
 
-[sub_resource type="Image" id="Image_le8fi"]
+[sub_resource type="Image" id="Image_670mm"]
 data = {
 "data": PackedByteArray(255, 255, 255, 0, 255, 255, 255, 0, 255, 128, 128, 4, 255, 128, 128, 4, 255, 128, 128, 4, 255, 128, 128, 4, 255, 128, 128, 4, 255, 128, 128, 4, 255, 128, 128, 4, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 131, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 131, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 131, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 94, 94, 127, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 128, 128, 4, 255, 128, 128, 4, 255, 128, 128, 4, 255, 128, 128, 4, 255, 128, 128, 4, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 231, 255, 93, 93, 55, 255, 97, 97, 58, 255, 93, 93, 233, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 231, 255, 94, 94, 54, 255, 94, 94, 57, 255, 93, 93, 233, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 93, 93, 233, 255, 93, 93, 232, 255, 93, 93, 41, 255, 255, 255, 0, 255, 255, 255, 0, 255, 97, 97, 42, 255, 93, 93, 233, 255, 93, 93, 232, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 96, 96, 45, 255, 97, 97, 42, 255, 255, 255, 0, 255, 97, 97, 42, 255, 97, 97, 42, 255, 255, 255, 0, 255, 98, 98, 47, 255, 97, 97, 42, 255, 255, 255, 0, 255, 97, 97, 42, 255, 97, 97, 42, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 96, 96, 45, 255, 93, 93, 235, 255, 93, 93, 233, 255, 97, 97, 42, 255, 255, 255, 0, 255, 255, 255, 0, 255, 94, 94, 46, 255, 93, 93, 236, 255, 93, 93, 233, 255, 97, 97, 42, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 235, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 233, 255, 95, 95, 59, 255, 96, 96, 61, 255, 93, 93, 235, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 233, 255, 95, 95, 59, 255, 96, 96, 61, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 93, 93, 255, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 93, 93, 252, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0),
 "format": "RGBA8",
@@ -104,9 +104,9 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_qaodq"]
-image = SubResource("Image_le8fi")
+image = SubResource("Image_670mm")
 
-[node name="ColorSettings" type="MarginContainer" unique_id=1890772905]
+[node name="ColorSettings" type="MarginContainer"]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -117,18 +117,18 @@ mouse_filter = 0
 script = ExtResource("1_ae0lg")
 picker_shortcut = SubResource("Shortcut_76p2c")
 
-[node name="Panel2" type="Panel" parent="." unique_id=515853390]
+[node name="Panel2" type="Panel" parent="."]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_o2ioo")
 metadata/_edit_lock_ = true
 
-[node name="Panel3" type="Panel" parent="." unique_id=1767873476]
+[node name="Panel3" type="Panel" parent="."]
 layout_mode = 2
 size_flags_vertical = 3
 metadata/_edit_lock_ = true
 
-[node name="Container" type="MarginContainer" parent="." unique_id=703445163]
+[node name="Container" type="MarginContainer" parent="."]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
@@ -136,25 +136,25 @@ theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 metadata/_edit_lock_ = true
 
-[node name="Box" type="HBoxContainer" parent="Container" unique_id=470544]
+[node name="Box" type="HBoxContainer" parent="Container"]
 layout_mode = 2
 
-[node name="Box" type="VBoxContainer" parent="Container/Box" unique_id=1481399325]
+[node name="Box" type="VBoxContainer" parent="Container/Box"]
 layout_mode = 2
 alignment = 2
 
-[node name="WhichColor" type="Label" parent="Container/Box/Box" unique_id=1039893543]
+[node name="WhichColor" type="Label" parent="Container/Box/Box"]
 layout_mode = 2
 text = "Color"
 
-[node name="Box" type="HBoxContainer" parent="Container/Box/Box" unique_id=352412807]
+[node name="Box" type="HBoxContainer" parent="Container/Box/Box"]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="Container/Box/Box/Box" unique_id=1819563441]
+[node name="Control" type="Control" parent="Container/Box/Box/Box"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 
-[node name="Color2" type="Button" parent="Container/Box/Box/Box/Control" unique_id=452346056]
+[node name="Color2" type="Button" parent="Container/Box/Box/Box/Control"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -170,11 +170,11 @@ Secondary Color
 
 Click to open the Color Picker."
 theme_override_styles/normal = SubResource("StyleBoxFlat_eeewi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gjl5v")
 theme_override_styles/hover = SubResource("StyleBoxFlat_70jsv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gjl5v")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_cicb3")
 
-[node name="Frame" type="Button" parent="Container/Box/Box/Box/Control/Color2" unique_id=1697281803]
+[node name="Frame" type="Button" parent="Container/Box/Box/Box/Control/Color2"]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -184,11 +184,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_5mbmh")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5mbmh")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5mbmh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5mbmh")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qpcds")
 
-[node name="Color1" type="Button" parent="Container/Box/Box/Box/Control" unique_id=1767895821]
+[node name="Color1" type="Button" parent="Container/Box/Box/Box/Control"]
 self_modulate = Color(0.498039, 0.498039, 0.498039, 1)
 layout_mode = 0
 offset_right = 37.0
@@ -198,11 +198,11 @@ Primary Color
 
 Click to open the Color Picker."
 theme_override_styles/normal = SubResource("StyleBoxFlat_eeewi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gjl5v")
 theme_override_styles/hover = SubResource("StyleBoxFlat_70jsv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gjl5v")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_cicb3")
 
-[node name="Frame2" type="Button" parent="Container/Box/Box/Box/Control/Color1" unique_id=1641740842]
+[node name="Frame2" type="Button" parent="Container/Box/Box/Box/Control/Color1"]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -212,11 +212,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_5mbmh")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5mbmh")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5mbmh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5mbmh")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qpcds")
 
-[node name="Control2" type="CenterContainer" parent="Container/Box/Box/Box/Control" unique_id=2136221894]
+[node name="Control2" type="CenterContainer" parent="Container/Box/Box/Box/Control"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -226,15 +226,15 @@ offset_bottom = -37.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Swap" type="Button" parent="Container/Box/Box/Box/Control/Control2" unique_id=1953347520]
+[node name="Swap" type="Button" parent="Container/Box/Box/Box/Control/Control2"]
 layout_mode = 2
 tooltip_text = "(X)
 Swap Primary/Secondary Colors
 
 The Screen Color Picker (Alt) will always change the Primary (Left Mouse Button) color."
 theme_override_styles/normal = SubResource("StyleBoxEmpty_xa6r5")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_xa6r5")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_xa6r5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xa6r5")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_xa6r5")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_fjbou")
 shortcut = SubResource("Shortcut_8hnrs")
@@ -245,7 +245,7 @@ icon_alignment = 1
 script = ExtResource("1_srmpw")
 icon_name = "Loop"
 
-[node name="Control" type="CenterContainer" parent="Container/Box/Box/Box/Control" unique_id=1016047723]
+[node name="Control" type="CenterContainer" parent="Container/Box/Box/Box/Control"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -255,15 +255,15 @@ offset_right = -38.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Pick" type="Button" parent="Container/Box/Box/Box/Control/Control" unique_id=1717057437]
+[node name="Pick" type="Button" parent="Container/Box/Box/Box/Control/Control"]
 layout_mode = 2
 tooltip_text = "(Alt)
 Color Sampler
 
 Can pick color from the editor screen, or the image. Change this in the Color Picker accessed by clicking a color here."
 theme_override_styles/normal = SubResource("StyleBoxEmpty_xa6r5")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_xa6r5")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_xa6r5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xa6r5")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_xa6r5")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_fjbou")
 icon = SubResource("ImageTexture_qaodq")
@@ -272,166 +272,166 @@ icon_alignment = 1
 script = ExtResource("1_srmpw")
 icon_name = "ColorPick"
 
-[node name="Palette" type="VBoxContainer" parent="Container/Box/Box" unique_id=1731072558]
+[node name="Palette" type="VBoxContainer" parent="Container/Box/Box"]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Box" type="HBoxContainer" parent="Container/Box/Box/Palette" unique_id=530094375]
+[node name="Box" type="HBoxContainer" parent="Container/Box/Box/Palette"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Container/Box/Box/Palette/Box" unique_id=857540826]
+[node name="Label" type="Label" parent="Container/Box/Box/Palette/Box"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Palette"
 
-[node name="FromImage" type="Button" parent="Container/Box/Box/Palette/Box" unique_id=1124305354]
+[node name="FromImage" type="Button" parent="Container/Box/Box/Palette/Box"]
 layout_mode = 2
 tooltip_text = "Get from image / selection"
 icon = SubResource("ImageTexture_qaodq")
 script = ExtResource("1_srmpw")
 icon_name = "CanvasLayer"
 
-[node name="Palette" type="VFlowContainer" parent="Container/Box/Box/Palette" unique_id=1710753855]
+[node name="Palette" type="VFlowContainer" parent="Container/Box/Box/Palette"]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1441409907]
+[node name="ColorRect" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect2" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1471168866]
+[node name="ColorRect2" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect3" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1292863280]
+[node name="ColorRect3" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect4" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1746055787]
+[node name="ColorRect4" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect5" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1355840903]
+[node name="ColorRect5" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect6" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=799840095]
+[node name="ColorRect6" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect7" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1791126562]
+[node name="ColorRect7" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect8" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=109470537]
+[node name="ColorRect8" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect9" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1118774490]
+[node name="ColorRect9" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect10" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=442939789]
+[node name="ColorRect10" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect11" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=8383686]
+[node name="ColorRect11" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect12" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1375644334]
+[node name="ColorRect12" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect27" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1071162885]
+[node name="ColorRect27" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect21" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=2119195488]
+[node name="ColorRect21" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect22" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1408038883]
+[node name="ColorRect22" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect23" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1766524990]
+[node name="ColorRect23" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect24" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1553258997]
+[node name="ColorRect24" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect25" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1364685319]
+[node name="ColorRect25" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect26" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=2089398102]
+[node name="ColorRect26" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect13" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1994012667]
+[node name="ColorRect13" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect14" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=616237639]
+[node name="ColorRect14" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect15" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=301773038]
+[node name="ColorRect15" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect16" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=250051080]
+[node name="ColorRect16" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect17" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1987907504]
+[node name="ColorRect17" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect18" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1613842722]
+[node name="ColorRect18" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect19" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1409492491]
+[node name="ColorRect19" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect20" type="ColorRect" parent="Container/Box/Box/Palette/Palette" unique_id=1026915277]
+[node name="ColorRect20" type="ColorRect" parent="Container/Box/Box/Palette/Palette"]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Palette2" type="Button" parent="Container/Box/Box" unique_id=1558739695]
+[node name="Palette2" type="Button" parent="Container/Box/Box"]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
@@ -441,12 +441,12 @@ icon_alignment = 1
 script = ExtResource("1_srmpw")
 icon_name = "Grid"
 
-[node name="Control" type="Control" parent="." unique_id=1556457097]
+[node name="Control" type="Control" parent="."]
 layout_mode = 2
 mouse_filter = 2
 metadata/_edit_lock_ = true
 
-[node name="Picker" type="MarginContainer" parent="Control" unique_id=1434807463]
+[node name="Picker" type="MarginContainer" parent="Control"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -460,31 +460,31 @@ grow_horizontal = 0
 grow_vertical = 0
 metadata/_edit_group_ = true
 
-[node name="Panel4" type="Panel" parent="Control/Picker" unique_id=1967910841]
+[node name="Panel4" type="Panel" parent="Control/Picker"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_o2ioo")
 metadata/_edit_lock_ = true
 
-[node name="Panel5" type="Panel" parent="Control/Picker" unique_id=1568488951]
+[node name="Panel5" type="Panel" parent="Control/Picker"]
 layout_mode = 2
 size_flags_vertical = 3
 metadata/_edit_lock_ = true
 
-[node name="Margins" type="MarginContainer" parent="Control/Picker" unique_id=778780571]
+[node name="Margins" type="MarginContainer" parent="Control/Picker"]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="Box" type="VBoxContainer" parent="Control/Picker/Margins" unique_id=628592803]
+[node name="Box" type="VBoxContainer" parent="Control/Picker/Margins"]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Control/Picker/Margins/Box" unique_id=1050120199]
+[node name="Header" type="HBoxContainer" parent="Control/Picker/Margins/Box"]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Control/Picker/Margins/Box/Header" unique_id=2101465903]
+[node name="Button" type="Button" parent="Control/Picker/Margins/Box/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
 disabled = true
@@ -493,7 +493,7 @@ icon_alignment = 1
 script = ExtResource("1_srmpw")
 icon_name = "ToolMove"
 
-[node name="Button2" type="Button" parent="Control/Picker/Margins/Box/Header" unique_id=1237973946]
+[node name="Button2" type="Button" parent="Control/Picker/Margins/Box/Header"]
 layout_mode = 2
 tooltip_text = "Toggle color picking from image
 
@@ -503,13 +503,13 @@ icon = SubResource("ImageTexture_qaodq")
 script = ExtResource("1_srmpw")
 icon_name = "SubViewport"
 
-[node name="Button3" type="Button" parent="Control/Picker/Margins/Box/Header" unique_id=286510920]
+[node name="Button3" type="Button" parent="Control/Picker/Margins/Box/Header"]
 layout_mode = 2
 icon = SubResource("ImageTexture_qaodq")
 script = ExtResource("1_srmpw")
 icon_name = "Close"
 
-[node name="ColorPicker" type="ColorPicker" parent="Control/Picker/Margins/Box" unique_id=569952183]
+[node name="ColorPicker" type="ColorPicker" parent="Control/Picker/Margins/Box"]
 layout_mode = 2
 color = Color(0.498039, 0.498039, 0.498039, 1)
 color_mode = 1
