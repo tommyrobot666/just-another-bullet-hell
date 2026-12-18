@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://b0sombv6fuf30" path="res://addons/sprite_painter/src/image_transform_menu.gd" id="9_20sxo"]
 [ext_resource type="Script" uid="uid://c57di3pn8l8y1" path="res://addons/sprite_painter/src/workspace.gd" id="9_gvnc2"]
 [ext_resource type="Script" uid="uid://dcoo27elpf40d" path="res://addons/sprite_painter/src/image_view/image_view.gd" id="10_etjnr"]
-[ext_resource type="PackedScene" path="res://addons/sprite_painter/src/image_view/resize_rect.tscn" id="11_jhyl6"]
+[ext_resource type="PackedScene" uid="uid://4itvwxytpsgi" path="res://addons/sprite_painter/src/image_view/resize_rect.tscn" id="11_jhyl6"]
 [ext_resource type="Script" uid="uid://p70nmso5na0" path="res://addons/sprite_painter/src/image_view/image_selection_view.gd" id="13_81c1e"]
 [ext_resource type="Script" uid="uid://bj44ket37ossm" path="res://addons/sprite_painter/src/floating/tool_switcher.gd" id="14_ig7f3"]
 [ext_resource type="Script" uid="uid://c2d1oqhofvsjy" path="res://addons/sprite_painter/src/editing_tools/tool_select.gd" id="15_2n2l5"]
@@ -494,8 +494,8 @@ size_flags_vertical = 3
 min_value = 2.0
 max_value = 4096.0
 value = 2.0
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="Label2" type="Label" parent="Box/Toolbar/Transform/Dialog/Grid" unique_id=388522591]
 layout_mode = 2
@@ -508,8 +508,8 @@ size_flags_vertical = 3
 min_value = 2.0
 max_value = 4096.0
 value = 2.0
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="Label3" type="Label" parent="Box/Toolbar/Transform/Dialog/Grid" unique_id=1260541005]
 layout_mode = 2
