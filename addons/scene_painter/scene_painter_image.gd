@@ -55,8 +55,8 @@ func fill_rect(rect: Rect2i, color: Color) -> void:
 func blend_rect(image: Image, source_rect: Rect2i, dest_pos: Vector2i) -> void:
 	for chunk: Vector2i in get_covered_chunks(Rect2i(dest_pos, source_rect.size)):
 		get_image(chunk).blend_rect(image, source_rect, 
-            get_chunk_local_rect(chunk, Rect2i(dest_pos, source_rect.size)).position
-        )
+			get_chunk_local_rect(chunk, Rect2i(dest_pos, source_rect.size)).position
+		)
 		chunk_updated.emit(chunk)
 
 
