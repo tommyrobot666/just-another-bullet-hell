@@ -2,22 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dmc6eu3rn7t3c" path="res://scripts/game.gd" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_p57ef"]
-[ext_resource type="Texture2D" uid="uid://vfv6b3xntg0o" path="res://icon.svg" id="3_lnu2h"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://chbiwr1pjqbkv" path="res://scenes/player.tscn" id="5_0tnpc"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_p57ef"]
 [ext_resource type="PackedScene" uid="uid://dpjqd8led5k1f" path="res://scenes/bullets/basic_bullet.tscn" id="9_0tnpc"]
-[ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="10_dinhu"]
-[ext_resource type="Script" uid="uid://bv0lmvivif5km" path="res://scripts/enemy.gd" id="10_ir15t"]
+[ext_resource type="PackedScene" uid="uid://bnab0qo0jndpk" path="res://scenes/lil_goober.tscn" id="9_vtaks"]
 [ext_resource type="Script" uid="uid://cyhm0xxpxkoxy" path="res://scripts/pooling/pooled_instance_location.gd" id="10_vtaks"]
 [ext_resource type="Script" uid="uid://bj1snegjsnjoh" path="res://scripts/pooling/pool_state.gd" id="11_kvpfn"]
-[ext_resource type="Script" uid="uid://8hn4kne15ac5" path="res://addons/beehave/nodes/composites/selector.gd" id="11_kvuet"]
-[ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="12_ir15t"]
-[ext_resource type="Script" uid="uid://dbgq51eufmrc6" path="res://scripts/beehave/condition/player_distance.gd" id="13_ir15t"]
-[ext_resource type="Script" uid="uid://rrbvwh8ob08t" path="res://scripts/beehave/actions/input_dir_to_player.gd" id="15_ca42v"]
-[ext_resource type="Script" uid="uid://2qri6rrfv8ui" path="res://addons/beehave/nodes/decorators/cooldown.gd" id="15_rysoc"]
-[ext_resource type="Script" uid="uid://b672yfpj2n73a" path="res://scripts/beehave/actions/shoot.gd" id="16_rysoc"]
-[ext_resource type="Script" uid="uid://dd5oj2ilwnmuy" path="res://scripts/beehave/actions/stop_moving.gd" id="17_ssvqc"]
 
 [sub_resource type="Resource" id="Resource_vtaks"]
 script = ExtResource("11_kvpfn")
@@ -65,89 +56,4 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="Player" parent="." unique_id=956150090 instance=ExtResource("5_0tnpc")]
 
-[node name="LilGoober" type="CharacterBody2D" parent="." unique_id=1540929600]
-script = ExtResource("10_ir15t")
-acceleration = 0.3
-max_speed = 400.0
-friction = 0.3
-
-[node name="BeehaveTree" type="Node" parent="LilGoober" unique_id=537472214 node_paths=PackedStringArray("blackboard", "actor")]
-script = ExtResource("10_dinhu")
-blackboard = NodePath("@Node@22652")
-actor = NodePath("..")
-metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
-
-[node name="Main" type="Node" parent="LilGoober/BeehaveTree" unique_id=1978422809]
-script = ExtResource("12_ir15t")
-metadata/_custom_type_script = "uid://cg016dbe7gs1x"
-
-[node name="StopMoving" type="Node" parent="LilGoober/BeehaveTree/Main" unique_id=221283694]
-script = ExtResource("17_ssvqc")
-metadata/_custom_type_script = "uid://cv74jjdrwevpr"
-
-[node name="Actions" type="Node" parent="LilGoober/BeehaveTree/Main" unique_id=222777070]
-script = ExtResource("11_kvuet")
-metadata/_custom_type_script = "uid://8hn4kne15ac5"
-
-[node name="InRange" type="Node" parent="LilGoober/BeehaveTree/Main/Actions" unique_id=1881125036]
-script = ExtResource("12_ir15t")
-metadata/_custom_type_script = "uid://cg016dbe7gs1x"
-
-[node name="PlayerNearby" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange" unique_id=609249350]
-script = ExtResource("13_ir15t")
-distance = 1000.0
-comparison = 1
-metadata/_custom_type_script = "uid://cbnbvj8prv63i"
-
-[node name="NearPlayerActions" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange" unique_id=313314071]
-script = ExtResource("11_kvuet")
-metadata/_custom_type_script = "uid://8hn4kne15ac5"
-
-[node name="KeepDistance" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange/NearPlayerActions" unique_id=1290550313]
-script = ExtResource("12_ir15t")
-metadata/_custom_type_script = "uid://cg016dbe7gs1x"
-
-[node name="CloseToPlayer" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange/NearPlayerActions/KeepDistance" unique_id=1871606727]
-script = ExtResource("13_ir15t")
-distance = 250.0
-comparison = 1
-metadata/_custom_type_script = "uid://cbnbvj8prv63i"
-
-[node name="MoveAwayFromPlayer" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange/NearPlayerActions/KeepDistance" unique_id=1377737880]
-script = ExtResource("15_ca42v")
-invert = true
-metadata/_custom_type_script = "uid://cv74jjdrwevpr"
-
-[node name="FightingStrategy" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange/NearPlayerActions" unique_id=30131939]
-script = ExtResource("11_kvuet")
-metadata/_custom_type_script = "uid://8hn4kne15ac5"
-
-[node name="CooldownDecorator" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange/NearPlayerActions/FightingStrategy" unique_id=518791850]
-script = ExtResource("15_rysoc")
-wait_time = 0.1
-metadata/_custom_type_script = "uid://2qri6rrfv8ui"
-
-[node name="Shoot" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange/NearPlayerActions/FightingStrategy/CooldownDecorator" unique_id=1829893394]
-script = ExtResource("16_rysoc")
-metadata/_custom_type_script = "uid://cv74jjdrwevpr"
-
-[node name="OrbitPlayer" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/InRange/NearPlayerActions/FightingStrategy" unique_id=1657348779]
-script = ExtResource("15_ca42v")
-orbit = true
-metadata/_custom_type_script = "uid://cv74jjdrwevpr"
-
-[node name="OutOfRange" type="Node" parent="LilGoober/BeehaveTree/Main/Actions" unique_id=1144061218]
-script = ExtResource("12_ir15t")
-metadata/_custom_type_script = "uid://cg016dbe7gs1x"
-
-[node name="PlayerFar" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/OutOfRange" unique_id=2057216356]
-script = ExtResource("13_ir15t")
-distance = 1000.0
-metadata/_custom_type_script = "uid://cbnbvj8prv63i"
-
-[node name="GoToPlayer" type="Node" parent="LilGoober/BeehaveTree/Main/Actions/OutOfRange" unique_id=633703583]
-script = ExtResource("15_ca42v")
-metadata/_custom_type_script = "uid://cv74jjdrwevpr"
-
-[node name="Sprite" type="Sprite2D" parent="LilGoober" unique_id=2077629122]
-texture = ExtResource("3_lnu2h")
+[node name="LilGoober" parent="." unique_id=865570788 instance=ExtResource("9_vtaks")]

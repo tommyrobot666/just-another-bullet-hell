@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://licqy42r78m2"
-path="res://.godot/imported/test_sprite.png-2cbd103c1537a1da4d001014f0ad48da.ctex"
+uid="uid://46gys4j8fqew"
+path="res://.godot/imported/alpha_sprite.png-3e9791d3b866e84625317c5bedcb501a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://test_sprite.png"
-dest_files=["res://.godot/imported/test_sprite.png-2cbd103c1537a1da4d001014f0ad48da.ctex"]
+source_file="res://assets/enemies/lilgoober/alpha_sprite.png"
+dest_files=["res://.godot/imported/alpha_sprite.png-3e9791d3b866e84625317c5bedcb501a.ctex"]
 
 [params]
 

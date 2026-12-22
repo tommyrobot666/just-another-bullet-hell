@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bnab0qo0jndpk"]
+
+[ext_resource type="Script" uid="uid://bv0lmvivif5km" path="res://scripts/enemy.gd" id="1_u61hu"]
+[ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_oc70q"]
+[ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="3_hvm1p"]
+[ext_resource type="Script" uid="uid://dd5oj2ilwnmuy" path="res://scripts/beehave/actions/stop_moving.gd" id="4_w5xup"]
+[ext_resource type="Script" uid="uid://8hn4kne15ac5" path="res://addons/beehave/nodes/composites/selector.gd" id="5_vxlwb"]
+[ext_resource type="Script" uid="uid://dbgq51eufmrc6" path="res://scripts/beehave/condition/player_distance.gd" id="6_fkft1"]
+[ext_resource type="Script" uid="uid://rrbvwh8ob08t" path="res://scripts/beehave/actions/input_dir_to_player.gd" id="7_ye22d"]
+[ext_resource type="Script" uid="uid://2qri6rrfv8ui" path="res://addons/beehave/nodes/decorators/cooldown.gd" id="8_tni4u"]
+[ext_resource type="Script" uid="uid://b672yfpj2n73a" path="res://scripts/beehave/actions/shoot.gd" id="9_xj5mn"]
+[ext_resource type="Texture2D" uid="uid://46gys4j8fqew" path="res://assets/enemies/lilgoober/alpha_sprite.png" id="10_u61hu"]
+
+[node name="LilGoober" type="CharacterBody2D" unique_id=865570788]
+script = ExtResource("1_u61hu")
+acceleration = 0.3
+max_speed = 400.0
+friction = 0.3
+
+[node name="BeehaveTree" type="Node" parent="." unique_id=792382076 node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("2_oc70q")
+blackboard = NodePath("@Node@29701")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
+
+[node name="Main" type="Node" parent="BeehaveTree" unique_id=2048851548]
+script = ExtResource("3_hvm1p")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="StopMoving" type="Node" parent="BeehaveTree/Main" unique_id=1937524536]
+script = ExtResource("4_w5xup")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="Actions" type="Node" parent="BeehaveTree/Main" unique_id=1036878261]
+script = ExtResource("5_vxlwb")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="InRange" type="Node" parent="BeehaveTree/Main/Actions" unique_id=1489294268]
+script = ExtResource("3_hvm1p")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="PlayerNearby" type="Node" parent="BeehaveTree/Main/Actions/InRange" unique_id=401729956]
+script = ExtResource("6_fkft1")
+distance = 1000.0
+comparison = 1
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="NearPlayerActions" type="Node" parent="BeehaveTree/Main/Actions/InRange" unique_id=1717877238]
+script = ExtResource("5_vxlwb")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="KeepDistance" type="Node" parent="BeehaveTree/Main/Actions/InRange/NearPlayerActions" unique_id=263212982]
+script = ExtResource("3_hvm1p")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="CloseToPlayer" type="Node" parent="BeehaveTree/Main/Actions/InRange/NearPlayerActions/KeepDistance" unique_id=1375007094]
+script = ExtResource("6_fkft1")
+distance = 250.0
+comparison = 1
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="MoveAwayFromPlayer" type="Node" parent="BeehaveTree/Main/Actions/InRange/NearPlayerActions/KeepDistance" unique_id=1492785277]
+script = ExtResource("7_ye22d")
+invert = true
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="FightingStrategy" type="Node" parent="BeehaveTree/Main/Actions/InRange/NearPlayerActions" unique_id=762761042]
+script = ExtResource("5_vxlwb")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="CooldownDecorator" type="Node" parent="BeehaveTree/Main/Actions/InRange/NearPlayerActions/FightingStrategy" unique_id=287217451]
+script = ExtResource("8_tni4u")
+wait_time = 0.1
+metadata/_custom_type_script = "uid://2qri6rrfv8ui"
+
+[node name="Shoot" type="Node" parent="BeehaveTree/Main/Actions/InRange/NearPlayerActions/FightingStrategy/CooldownDecorator" unique_id=426235410]
+script = ExtResource("9_xj5mn")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="OrbitPlayer" type="Node" parent="BeehaveTree/Main/Actions/InRange/NearPlayerActions/FightingStrategy" unique_id=958883617]
+script = ExtResource("7_ye22d")
+orbit = true
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="OutOfRange" type="Node" parent="BeehaveTree/Main/Actions" unique_id=278230770]
+script = ExtResource("3_hvm1p")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="PlayerFar" type="Node" parent="BeehaveTree/Main/Actions/OutOfRange" unique_id=1111618678]
+script = ExtResource("6_fkft1")
+distance = 1000.0
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="GoToPlayer" type="Node" parent="BeehaveTree/Main/Actions/OutOfRange" unique_id=1946105621]
+script = ExtResource("7_ye22d")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1265807739]
+scale = Vector2(10, 10)
+texture = ExtResource("10_u61hu")

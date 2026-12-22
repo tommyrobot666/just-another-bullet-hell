@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://dpjqd8led5k1f"]
 
-[ext_resource type="Texture2D" uid="uid://vfv6b3xntg0o" path="res://icon.svg" id="1_hc5j7"]
 [ext_resource type="Script" uid="uid://ca0n1m6okfjav" path="res://scripts/bullets/basic_bullet.gd" id="1_hik7s"]
+[ext_resource type="Texture2D" uid="uid://licqy42r78m2" path="res://assets/weapon/test_sprite.png" id="2_hik7s"]
 
 [node name="BasicBullet" type="Area2D" unique_id=162629339]
 script = ExtResource("1_hik7s")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1066002211]
-texture = ExtResource("1_hc5j7")
+scale = Vector2(10, 10)
+texture = ExtResource("2_hik7s")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2130058311]
 
