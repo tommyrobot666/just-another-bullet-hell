@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5mh2utdqp822"]
 
 [ext_resource type="Script" uid="uid://cle6n060hpy1" path="res://scripts/levels/level_1.gd" id="1_6761a"]
-[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_game_template/base/nodes/utilities/capture_focus.gd" id="2_sk5k4"]
+[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://scriptsutilities/capture_focus.gd" id="2_sk5k4"]
 [ext_resource type="Script" uid="uid://1k4j6e1epjd8" path="res://scripts/util/input_display_label.gd" id="3_6761a"]
 [ext_resource type="Script" uid="uid://bjd04sclh6e8s" path="res://scripts/util/tutorial_manager.gd" id="4_sk5k4"]
 [ext_resource type="PackedScene" uid="uid://bxxrfhetk1y1x" path="res://scenes/tutorials/tutorial_1.tscn" id="5_6761a"]
