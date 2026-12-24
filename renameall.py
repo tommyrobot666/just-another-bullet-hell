@@ -24,7 +24,7 @@ def walker(files, place):
 			newfile = os.path.join(place, file)
 			try:
 				
-				replaceAll(newfile, "res://addons/maaacks_game_template/base/nodes/", "res://scripts")
+				replaceAll(newfile, "res://addons/maaacks_game_template/base/nodes/", "res://scripts/")
 				if not os.path.isfile(newfile):
 					walker(os.listdir(newfile),newfile)
 			except:

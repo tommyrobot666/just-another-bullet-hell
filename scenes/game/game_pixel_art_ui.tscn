@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cr3yqit4fx520"]
 
 [ext_resource type="Script" uid="uid://dm6gjpu20jkii" path="res://scripts/util/game_timer.gd" id="1_tt8ce"]
-[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="2_w6dhj"]
+[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://scripts/utilities/pause_menu_controller.gd" id="2_w6dhj"]
 [ext_resource type="PackedScene" uid="uid://bmhggqln6sjq" path="res://scenes/windows/pause_menu.tscn" id="3_8yuu4"]
 [ext_resource type="Script" uid="uid://bbymrin0cm704" path="res://addons/maaacks_game_template/extras/scripts/level_loader.gd" id="4_48bbn"]
 [ext_resource type="Script" uid="uid://b52lrqbturfsr" path="res://scripts/save_state/level_and_state_manager.gd" id="5_mllto"]
